@@ -23,36 +23,44 @@ This is a command-line AI agent that can read and write files on your local file
 To build the project, run the following command:
 
 ```bash
+./gradlew ktlintFormat
+```
+
+```bash
 ./gradlew build
 ```
 
 ## Usage
 
-You can run the agent from the command line using `gradlew run`. The agent takes a natural language prompt as an argument.
+The agent runs as a web server, exposing an API for interacting with the file system.
 
-### Write a file
+1.  **Run the application:**
+    ```bash
+    ./gradlew run
+    ```
+    The server will start on port 8080.
 
-To write a file, provide a prompt that includes the filename and the content.
+2.  **Send requests to the API:**
+    You can interact with the agent by sending POST requests to the `/chat` endpoint.
 
-**Example:**
+    **Example using `curl`:**
 
-```bash
-./gradlew run --args="write a file named 'greeting.txt' with the content 'Hello from the AI agent!'"
-```
+    To write a file:
+    ```bash
+    curl -X POST http://localhost:8080/chat \
+         -H "Content-Type: application/json" \
+         -d '{"prompt": "write a file named '\''greeting.txt'\'' with the content '\''Hello from the AI agent!'\''"}'
+    ```
 
-The agent will generate and execute the command `write greeting.txt Hello from the AI agent!`, creating a file named `greeting.txt` in the directory specified by `FILE_PATH` with the given content.
+    To read a file:
+    ```bash
+    curl -X POST http://localhost:8080/chat \
+         -H "Content-Type: application/json" \
+         -d '{"prompt": "read the file named '\''greeting.txt'\''"}'
+    ```
 
-### Read a file
+    The server will respond with a JSON object containing the output of the operation.
 
-To read a file, provide a prompt that includes the filename.
-
-**Example:**
-
-```bash
-./gradlew run --args="read the file named 'greeting.txt'"
-```
-
-The agent will generate and execute the command `read greeting.txt` and print the contents of the file to the console.
 
 ## Model
 
